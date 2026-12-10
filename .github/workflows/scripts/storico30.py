@@ -9,7 +9,7 @@ out, log = {}, []
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    return urllib.request.urlopen(req, timeout=60).read().decode()
+    return urllib.request.urlopen(req, timeout=25).read().decode()
 
 def stooq(sym, name):
     try:
@@ -42,11 +42,24 @@ def yahoo(t, name):
         time.sleep(3)
     log.append(f"{name},yahoo:{t},0,-")
 
-stooq("xauusd", "ORO_USD_stooq")
-stooq("eurusd", "EURUSD_stooq")
-stooq("usddem", "USDDEM_stooq")
-stooq("usdinr", "USDINR_stooq")
-stooq("^sen", "SENSEX_stooq")
+def github_ds():
+    """Dataset pubblici su GitHub (fonte FRED/LBMA, medie mensili): oro dal 1833, cambi dal 1971."""
+    try:
+        g = pd.read_csv(io.StringIO(get("https://raw.githubusercontent.com/datasets/gold-prices/main/data/monthly.csv")))
+        s = g.set_index(pd.to_datetime(g["Date"]))["Price"]; out["ORO_USD_ds"] = s
+        log.append(f"ORO_USD_ds,github:datasets/gold-prices,{len(s)},{s.index[0].date()}")
+    except Exception as e:
+        log.append(f"ORO_USD_ds,github,0,{e}")
+    try:
+        f = pd.read_csv(io.StringIO(get("https://raw.githubusercontent.com/datasets/exchange-rates/main/data/monthly.csv")))
+        f["Date"] = pd.to_datetime(f["Date"])
+        for paese, nome in [("Germany", "USDDEM_ds"), ("India", "USDINR_ds"), ("Euro", "EURperUSD_ds")]:
+            s = f[f["Country"] == paese].set_index("Date")["Exchange rate"]; out[nome] = s
+            log.append(f"{nome},github:datasets/exchange-rates,{len(s)},{s.index[0].date()}")
+    except Exception as e:
+        log.append(f"cambi_ds,github,0,{e}")
+
+github_ds()
 fred("DEXGEUS", "USDDEM_fred")
 fred("DEXINUS", "USDINR_fred")
 fred("DEXUSEU", "EURUSD_fred")
