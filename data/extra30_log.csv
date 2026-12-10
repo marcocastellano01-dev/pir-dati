@@ -1,9 +1,8 @@
 serie,fonte,righe,inizio
-ORO_USD_stooq,stooq:xauusd,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
-EURUSD_stooq,stooq:eurusd,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
-USDDEM_stooq,stooq:usddem,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
-USDINR_stooq,stooq:usdinr,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
-SENSEX_stooq,stooq:^sen,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+ORO_USD_ds,github:datasets/gold-prices,2327,1833-01-01
+USDDEM_ds,github:datasets/exchange-rates,372,1971-01-01
+USDINR_ds,github:datasets/exchange-rates,647,1973-01-01
+EURperUSD_ds,github:datasets/exchange-rates,335,1999-01-01
 USDDEM_fred,fred:DEXGEUS,0,The read operation timed out
 USDINR_fred,fred:DEXINUS,0,The read operation timed out
 EURUSD_fred,fred:DEXUSEU,0,The read operation timed out
