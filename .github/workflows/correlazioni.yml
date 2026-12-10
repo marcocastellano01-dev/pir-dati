@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/correlazioni.yml"
       - ".github/workflows/scripts/correlazioni.py"
+      - ".github/workflows/scripts/alternative.py"
 permissions:
   contents: write
 jobs:
@@ -19,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: pip install yfinance pandas numpy
       - run: python .github/workflows/scripts/correlazioni.py
+      - run: python .github/workflows/scripts/alternative.py
       - name: Salva
         run: |
           git config user.name "bot"
