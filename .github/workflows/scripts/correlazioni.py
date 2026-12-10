@@ -74,7 +74,7 @@ def metriche(r):
     return dict(anni=round(anni, 1), cagr=cagr, vol=vol, sortino=sortino, maxdd=maxdd)
 
 
-def tabella_corr(rend, righe, colonne, mesi=None):
+def tabella_corr(rend, righe, colonne, mesi=None, min_obs=24):
     d = rend if mesi is None else rend.iloc[-mesi:]
     out = pd.DataFrame(index=righe, columns=colonne, dtype=float)
     for a in righe:
@@ -83,7 +83,7 @@ def tabella_corr(rend, righe, colonne, mesi=None):
                 out.loc[a, b] = 1.0
                 continue
             pair = d[[a, b]].dropna()
-            out.loc[a, b] = pair[a].corr(pair[b]) if len(pair) >= 24 else np.nan
+            out.loc[a, b] = pair[a].corr(pair[b]) if len(pair) >= min_obs else np.nan
     return out
 
 
@@ -125,7 +125,7 @@ def analizza(rend):
 
     # correlazione nei mesi di crisi: mesi in cui SPY (in EUR) ha perso > 3%
     crisi = rend[rend["SPY"] < -0.03]
-    t = tabella_corr(crisi, righe, ["SPY", "QQQ", "SMH"])
+    t = tabella_corr(crisi, righe, ["SPY", "QQQ", "SMH"], min_obs=12)
     n = len(crisi)
     sezioni += [f"\n## Nei mesi di crisi (S&P 500 < −3% in EUR, n={n})\n",
                 "Qui conta davvero: un diversificatore deve tenere quando gli USA scendono.\n",

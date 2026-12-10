@@ -47,13 +47,13 @@ Qui conta davvero: un diversificatore deve tenere quando gli USA scendono.
 
 | | S&P 500 | Nasdaq-100 | Semiconduttori |
 |---|---|---|---|
-| **India** | – | – | – |
+| **India** | 0.64 | 0.15 | 0.08 |
 | **Brasile** | 0.45 | 0.11 | 0.08 |
 | **Messico** | 0.48 | 0.15 | 0.22 |
-| **Vietnam** | – | – | – |
-| **Polonia** | – | – | – |
-| **Indonesia** | – | – | – |
-| **Paniere 5** | – | – | – |
+| **Vietnam** | 0.61 | 0.26 | 0.23 |
+| **Polonia** | 0.10 | -0.20 | -0.04 |
+| **Indonesia** | 0.65 | 0.13 | 0.25 |
+| **Paniere 5** | 0.60 | 0.10 | 0.14 |
 
 Rendimento medio in quei mesi:
 
