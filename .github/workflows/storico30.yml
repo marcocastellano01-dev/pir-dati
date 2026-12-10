@@ -1,0 +1,27 @@
+name: storico-30-anni
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/storico30.yml"
+      - ".github/workflows/scripts/storico30.py"
+permissions:
+  contents: write
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python .github/workflows/scripts/storico30.py
+      - name: Salva
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git commit -m "serie extra per ricostruzione 30 anni" || exit 0
+          git pull --rebase
+          git push
