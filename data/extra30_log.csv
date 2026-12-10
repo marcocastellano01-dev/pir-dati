@@ -1,0 +1,16 @@
+serie,fonte,righe,inizio
+ORO_USD_stooq,stooq:xauusd,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+EURUSD_stooq,stooq:eurusd,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+USDDEM_stooq,stooq:usddem,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+USDINR_stooq,stooq:usdinr,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+SENSEX_stooq,stooq:^sen,0,Could not construct index. Requested to use 1 number of columns, but 9 left to parse.
+USDDEM_fred,fred:DEXGEUS,0,The read operation timed out
+USDINR_fred,fred:DEXINUS,0,The read operation timed out
+EURUSD_fred,fred:DEXUSEU,0,The read operation timed out
+ORO_USD_yahoo,yahoo:GC=F,270,2000-08-01
+SENSEX_yahoo,yahoo:^BSESN,354,1997-07-01
+INDA,yahoo:INDA,179,2012-02-01
+FLXI,yahoo:FLXI.L,91,2019-06-01
+WHCA_L,yahoo:WHCA.L,62,2021-11-01
+XDWX_L,yahoo:XDWX.L,0,-
+SP500TR,yahoo:^SP500TR,444,1990-01-01
